@@ -1,0 +1,119 @@
+<div class="dashboard-container">
+  <h1>Dashboard</h1>
+
+  <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="50"></mat-progress-spinner>
+
+  <div *ngIf="!loading" class="dashboard-content">
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <mat-icon class="stat-icon">flight_takeoff</mat-icon>
+            <div class="stat-info">
+              <h3>{{ totalItineraries }}</h3>
+              <p>Total Itineraries</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <mat-icon class="stat-icon">list</mat-icon>
+            <div class="stat-info">
+              <h3>{{ totalActivities }}</h3>
+              <p>Total Activities</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <mat-icon class="stat-icon">attach_money</mat-icon>
+            <div class="stat-info">
+              <h3>${{ totalCost | number:'1.0-0' }}</h3>
+              <p>Total Budget</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-content">
+            <mat-icon class="stat-icon">trending_up</mat-icon>
+            <div class="stat-info">
+              <h3>{{ averageActivitiesPerItinerary }}</h3>
+              <p>Avg Activities/Itinerary</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Additional Statistics -->
+    <div class="additional-stats">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>location_on</mat-icon>
+            Most Popular Destination
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="destination-name">{{ mostPopularDestination }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>event</mat-icon>
+            Upcoming Itineraries
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="upcoming-count">{{ upcomingItineraries.length }} upcoming trip(s)</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Upcoming Itineraries List -->
+    <div *ngIf="upcomingItineraries.length > 0" class="upcoming-section">
+      <h2>Upcoming Trips</h2>
+      <mat-card *ngFor="let itinerary of upcomingItineraries" class="itinerary-card">
+        <mat-card-header>
+          <mat-card-title>{{ itinerary.title }}</mat-card-title>
+          <mat-card-subtitle>
+            <mat-icon>location_on</mat-icon>
+            {{ itinerary.destination }}
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="itinerary-info">
+            <div class="info-item">
+              <mat-icon>event</mat-icon>
+              <span>{{ itinerary.startDate | date:'fullDate' }} - {{ itinerary.endDate | date:'fullDate' }}</span>
+            </div>
+            <div class="info-item">
+              <mat-icon>list</mat-icon>
+              <span>{{ itinerary.activities?.length || 0 }} Activities</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="totalItineraries === 0" class="empty-state">
+      <mat-icon class="empty-icon">dashboard</mat-icon>
+      <h2>No data available</h2>
+      <p>Create your first itinerary to see analytics here!</p>
+    </div>
+  </div>
+</div>
+

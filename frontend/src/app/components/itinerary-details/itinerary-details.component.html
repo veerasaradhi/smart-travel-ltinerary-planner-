@@ -1,0 +1,98 @@
+<div class="itinerary-details-container">
+  <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="50"></mat-progress-spinner>
+
+  <div *ngIf="!loading && itinerary" class="details-content">
+    <div class="header-actions">
+      <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="spacer"></div>
+      <button mat-raised-button color="accent" (click)="editItinerary()">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </button>
+      <button mat-raised-button color="warn" (click)="deleteItinerary()">
+        <mat-icon>delete</mat-icon>
+        Delete
+      </button>
+    </div>
+
+    <mat-card class="main-card">
+      <mat-card-header>
+        <mat-card-title>{{ itinerary.title }}</mat-card-title>
+        <mat-card-subtitle>
+          <mat-icon>location_on</mat-icon>
+          {{ itinerary.destination }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="description">{{ itinerary.description }}</p>
+        
+        <div class="date-range">
+          <div class="date-item">
+            <mat-icon>event</mat-icon>
+            <div>
+              <strong>Start Date:</strong>
+              <p>{{ itinerary.startDate | date:'fullDate' }}</p>
+            </div>
+          </div>
+          <div class="date-item">
+            <mat-icon>event</mat-icon>
+            <div>
+              <strong>End Date:</strong>
+              <p>{{ itinerary.endDate | date:'fullDate' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <mat-divider style="margin: 20px 0;"></mat-divider>
+
+        <h3>
+          <mat-icon>list</mat-icon>
+          Activities ({{ itinerary.activities?.length || 0 }})
+        </h3>
+
+        <div *ngIf="!itinerary.activities || itinerary.activities.length === 0" class="no-activities">
+          <p>No activities added yet.</p>
+        </div>
+
+        <mat-expansion-panel *ngFor="let activity of itinerary.activities; let i = index" class="activity-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>check_circle</mat-icon>
+              {{ activity.name }}
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ activity.startTime }} - {{ activity.endTime }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          
+          <div class="activity-details">
+            <p><strong>Description:</strong> {{ activity.description }}</p>
+            <p><strong>Location:</strong> {{ activity.location }}</p>
+            <div class="activity-meta">
+              <span *ngIf="activity.cost">
+                <mat-icon>attach_money</mat-icon>
+                Cost: ${{ activity.cost }}
+              </span>
+              <span>
+                <mat-icon>schedule</mat-icon>
+                {{ activity.startTime }} - {{ activity.endTime }}
+              </span>
+            </div>
+            <p *ngIf="activity.notes"><strong>Notes:</strong> {{ activity.notes }}</p>
+          </div>
+        </mat-expansion-panel>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading && !itinerary" class="not-found">
+    <mat-icon class="error-icon">error_outline</mat-icon>
+    <h2>Itinerary not found</h2>
+    <button mat-raised-button color="primary" (click)="goBack()">
+      Back to Itineraries
+    </button>
+  </div>
+</div>
+

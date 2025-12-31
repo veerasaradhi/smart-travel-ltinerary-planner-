@@ -1,0 +1,162 @@
+<div class="creation-container">
+  <div class="header">
+    <button mat-icon-button (click)="cancel()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Create New Itinerary</h1>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="itineraryForm" (ngSubmit)="onSubmit()">
+        <!-- Basic Information -->
+        <h2>Basic Information</h2>
+        
+        <mat-form-field class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="e.g., Summer Vacation in Paris">
+          <mat-error *ngIf="itineraryForm.get('title')?.hasError('required')">
+            Title is required
+          </mat-error>
+          <mat-error *ngIf="itineraryForm.get('title')?.hasError('minlength')">
+            Title must be at least 3 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="4" placeholder="Describe your trip..."></textarea>
+          <mat-error *ngIf="itineraryForm.get('description')?.hasError('required')">
+            Description is required
+          </mat-error>
+          <mat-error *ngIf="itineraryForm.get('description')?.hasError('minlength')">
+            Description must be at least 10 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Destination</mat-label>
+          <input matInput formControlName="destination" placeholder="e.g., Paris, France">
+          <mat-icon matPrefix>location_on</mat-icon>
+          <mat-error *ngIf="itineraryForm.get('destination')?.hasError('required')">
+            Destination is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="date-fields">
+          <mat-form-field>
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate">
+            <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            <mat-error *ngIf="itineraryForm.get('startDate')?.hasError('required')">
+              Start date is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate">
+            <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-error *ngIf="itineraryForm.get('endDate')?.hasError('required')">
+              End date is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Activities -->
+        <div class="activities-section">
+          <div class="activities-header">
+            <h2>Activities</h2>
+            <button type="button" mat-raised-button color="primary" (click)="addActivity()">
+              <mat-icon>add</mat-icon>
+              Add Activity
+            </button>
+          </div>
+
+          <div formArrayName="activities">
+            <mat-card *ngFor="let activity of activitiesFormArray.controls; let i = index" 
+                      [formGroupName]="i" class="activity-card">
+              <mat-card-header>
+                <mat-card-title>Activity {{ i + 1 }}</mat-card-title>
+                <button type="button" mat-icon-button color="warn" 
+                        (click)="removeActivity(i)" 
+                        [disabled]="activitiesFormArray.length === 1">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </mat-card-header>
+              <mat-card-content>
+                <mat-form-field class="full-width">
+                  <mat-label>Activity Name</mat-label>
+                  <input matInput formControlName="name" placeholder="e.g., Visit Eiffel Tower">
+                  <mat-error *ngIf="activity.get('name')?.hasError('required')">
+                    Activity name is required
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="full-width">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" rows="2"></textarea>
+                  <mat-error *ngIf="activity.get('description')?.hasError('required')">
+                    Description is required
+                  </mat-error>
+                </mat-form-field>
+
+                <div class="activity-row">
+                  <mat-form-field>
+                    <mat-label>Start Time</mat-label>
+                    <input matInput type="time" formControlName="startTime">
+                    <mat-error *ngIf="activity.get('startTime')?.hasError('required')">
+                      Start time is required
+                    </mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field>
+                    <mat-label>End Time</mat-label>
+                    <input matInput type="time" formControlName="endTime">
+                    <mat-error *ngIf="activity.get('endTime')?.hasError('required')">
+                      End time is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <mat-form-field class="full-width">
+                  <mat-label>Location</mat-label>
+                  <input matInput formControlName="location" placeholder="e.g., Eiffel Tower, Paris">
+                  <mat-icon matPrefix>place</mat-icon>
+                  <mat-error *ngIf="activity.get('location')?.hasError('required')">
+                    Location is required
+                  </mat-error>
+                </mat-form-field>
+
+                <div class="activity-row">
+                  <mat-form-field>
+                    <mat-label>Cost ($)</mat-label>
+                    <input matInput type="number" formControlName="cost" min="0">
+                    <mat-icon matPrefix>attach_money</mat-icon>
+                  </mat-form-field>
+
+                  <mat-form-field class="full-width">
+                    <mat-label>Notes (Optional)</mat-label>
+                    <input matInput formControlName="notes" placeholder="Additional notes...">
+                  </mat-form-field>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="button" mat-button (click)="cancel()">Cancel</button>
+          <button type="submit" mat-raised-button color="primary" [disabled]="submitting">
+            <mat-progress-spinner *ngIf="submitting" diameter="20" mode="indeterminate" style="display: inline-block; margin-right: 10px;"></mat-progress-spinner>
+            {{ submitting ? 'Creating...' : 'Create Itinerary' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
